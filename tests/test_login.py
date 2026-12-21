@@ -1,0 +1,19 @@
+from selenium.webdriver.support import expected_conditions
+from selenium.webdriver.support.wait import WebDriverWait
+from locators import Locators
+
+
+class TestLogin:
+    def test_login_success(self, driver):
+        driver.find_element(*Locators.LOGIN_REGISTRATION_BUTTON).click()
+        
+        WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(Locators.MODAL))
+        driver.find_element(*Locators.EMAIL_INPUT).send_keys("l34139262@gmail.com")
+        driver.find_element(*Locators.PASSWORD_INPUT).send_keys("fgh564yhfghe")
+        driver.find_element(*Locators.LOGIN_BUTTON).click()
+
+        WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(Locators.AVATAR))
+        assert driver.find_element(*Locators.USER_NAME).text == "User."
+        assert driver.find_element(*Locators.AVATAR).is_displayed()
+
+        driver.quit()
