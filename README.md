@@ -6,7 +6,7 @@
 ## Структура
 
 - `conftest.py` - Фикстура `driver` (Chrome, maximize_window, quit после теста)
-- `locators.py` - Локаторы
+- `locators.py` - Локаторы и константа `BASE_URL`
 - `tests/` - 7 тестовых модулей:
   - `test_registration.py` - Регистрация пользователя
   - `test_registration_invalid_email.py` - Регистрация пользователя c email не по маске

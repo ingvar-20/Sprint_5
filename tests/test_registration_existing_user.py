@@ -19,5 +19,3 @@ class TestRegistrationExistingUser:
         WebDriverWait(driver, 5).until(expected_conditions.presence_of_element_located(Locators.ERROR_MESSAGE))
         assert driver.find_element(*Locators.ERROR_MESSAGE).text == "Ошибка"
         assert len(driver.find_elements(*Locators.FIELD_ERROR)) == 3
-
-        driver.quit()

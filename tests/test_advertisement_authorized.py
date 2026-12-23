@@ -1,6 +1,6 @@
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
-from locators import Locators
+from locators import Locators, BASE_URL
 
 
 class TestAdvertisementAuthorized:
@@ -35,7 +35,7 @@ class TestAdvertisementAuthorized:
         driver.find_element(*Locators.CONDITION_NEW).click()
         driver.find_element(*Locators.PUBLISH_BUTTON).click()
 
-        WebDriverWait(driver, 5).until(expected_conditions.url_to_be("https://qa-desk.education-services.ru/"))
+        WebDriverWait(driver, 5).until(expected_conditions.url_to_be(BASE_URL))
         driver.find_element(*Locators.AVATAR).click()
 
         WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(Locators.MY_ADS_TITLE))
@@ -43,5 +43,3 @@ class TestAdvertisementAuthorized:
        
         WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(Locators.CARD_TITLE))
         assert driver.find_element(*Locators.CARD_TITLE).text == ad_title
-
-        driver.quit()

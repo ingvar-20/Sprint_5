@@ -9,5 +9,3 @@ class TestAdvertisementUnauthorized:
 
         WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(Locators.MODAL_TITLE))
         assert driver.find_element(*Locators.MODAL_TITLE).text == "Чтобы разместить объявление, авторизуйтесь"
-
-        driver.quit()

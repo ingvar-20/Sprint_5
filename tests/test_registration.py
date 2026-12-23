@@ -19,8 +19,5 @@ class TestRegistration:
         driver.find_element(*Locators.SUBMIT_PASSWORD_INPUT).send_keys(password)
         driver.find_element(*Locators.CREATE_ACCOUNT_BUTTON).click()
 
-        WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(Locators.AVATAR))
-        assert driver.find_element(*Locators.USER_NAME).text == "User."
-        assert driver.find_element(*Locators.AVATAR).is_displayed()
-
-        driver.quit()
+        assert WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(Locators.USER_NAME)).text == "User."
+        assert WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(Locators.AVATAR)).is_displayed()

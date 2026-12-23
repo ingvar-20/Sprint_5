@@ -15,9 +15,7 @@ class TestLogout:
         WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(Locators.LOGOUT_BUTTON))
         driver.find_element(*Locators.LOGOUT_BUTTON).click()
 
-        WebDriverWait(driver, 5).until(expected_conditions.invisibility_of_element_located(Locators.AVATAR))
+        assert WebDriverWait(driver, 5).until(expected_conditions.invisibility_of_element_located(Locators.AVATAR))
         assert not driver.find_elements(*Locators.AVATAR)
         assert not driver.find_elements(*Locators.USER_NAME)
         assert driver.find_element(*Locators.LOGIN_REGISTRATION_BUTTON).is_displayed()
-
-        driver.quit()

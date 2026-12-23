@@ -1,5 +1,7 @@
 from selenium.webdriver.common.by import By
 
+BASE_URL = "https://qa-desk.education-services.ru/"
+
 
 class Locators:
     LOGIN_REGISTRATION_BUTTON = (By.CSS_SELECTOR, "button.buttonSecondary.inButtonText")

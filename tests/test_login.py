@@ -12,8 +12,5 @@ class TestLogin:
         driver.find_element(*Locators.PASSWORD_INPUT).send_keys("fgh564yhfghe")
         driver.find_element(*Locators.LOGIN_BUTTON).click()
 
-        WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(Locators.AVATAR))
-        assert driver.find_element(*Locators.USER_NAME).text == "User."
-        assert driver.find_element(*Locators.AVATAR).is_displayed()
-
-        driver.quit()
+        assert WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(Locators.USER_NAME)).text == "User."
+        assert WebDriverWait(driver, 5).until(expected_conditions.visibility_of_element_located(Locators.AVATAR)).is_displayed()
